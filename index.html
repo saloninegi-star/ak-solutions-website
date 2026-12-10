@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AK Solutions | Enterprise IT Consultancy, Managed Cloud & Custom Software (UK)</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            midnight: {
+              950: '#060B19',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            electric: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+            },
+            emeraldAccent: {
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+            'glow': '0 0 30px -5px rgba(14, 165, 233, 0.35)',
+            'card': '0 4px 24px -2px rgba(15, 23, 42, 0.05)',
+            'card-hover': '0 20px 40px -12px rgba(15, 23, 42, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================
+       MULTI-THEME CSS CUSTOM PROPERTIES & SMOOTH TRANSITIONS
+    ========================================================== */
+    :root,
+    [data-theme="executive-light"] {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #F1F5F9;
+      --bg-glass: rgba(255, 255, 255, 0.85);
+      --border-subtle: rgba(203, 213, 225, 0.75);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --brand-primary: #0F172A;
+      --brand-primary-hover: #1E293B;
+      --brand-on-primary: #FFFFFF;
+      --accent-primary: #0EA5E9;
+      --accent-secondary: #10B981;
+      --accent-soft: rgba(14, 165, 233, 0.12);
+      --grid-line: rgba(15, 23, 42, 0.04);
+      --card-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.07);
+    }
+
+    [data-theme="midnight-cyber"] {
+      --bg-canvas: #070B14;
+      --bg-surface: #0F172A;
+      --bg-surface-alt: #162036;
+      --bg-glass: rgba(15, 23, 42, 0.84);
+      --border-subtle: rgba(51, 65, 85, 0.75);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --brand-primary: #38BDF8;
+      --brand-primary-hover: #7DD3FC;
+      --brand-on-primary: #060B19;
+      --accent-primary: #38BDF8;
+      --accent-secondary: #818CF8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --grid-line: rgba(56, 189, 248, 0.06);
+      --card-shadow: 0 14px 36px -10px rgba(2, 6, 23, 0.65);
+    }
+
+    [data-theme="royal-indigo"] {
+      --bg-canvas: #F4F5FB;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #ECEEFE;
+      --bg-glass: rgba(255, 255, 255, 0.86);
+      --border-subtle: rgba(199, 210, 254, 0.85);
+      --text-primary: #1E1B4B;
+      --text-secondary: #4338CA;
+      --text-muted: #6366F1;
+      --brand-primary: #1E1B4B;
+      --brand-primary-hover: #312E81;
+      --brand-on-primary: #FFFFFF;
+      --accent-primary: #6366F1;
+      --accent-secondary: #8B5CF6;
+      --accent-soft: rgba(99, 102, 241, 0.12);
+      --grid-line: rgba(99, 102, 241, 0.05);
+      --card-shadow: 0 12px 32px -10px rgba(30, 27, 75, 0.09);
+    }
+
+    [data-theme="emerald-fintech"] {
+      --bg-canvas: #F6F9F8;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #ECFDF5;
+      --bg-glass: rgba(255, 255, 255, 0.86);
+      --border-subtle: rgba(167, 243, 208, 0.85);
+      --text-primary: #064E3B;
+      --text-secondary: #047857;
+      --text-muted: #059669;
+      --brand-primary: #064E3B;
+      --brand-primary-hover: #065F46;
+      --brand-on-primary: #FFFFFF;
+      --accent-primary: #10B981;
+      --accent-secondary: #0D9488;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --grid-line: rgba(6, 78, 59, 0.045);
+      --card-shadow: 0 12px 32px -10px rgba(6, 78, 59, 0.08);
+    }
+
+    /* Smooth global theme transitions */
+    body, header, section, footer, nav, div, a, button, input, select, textarea, span, h1, h2, h3, h4, p {
+      transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  color 0.3s ease,
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    /* Custom subtle grid background & smooth micro-interactions */
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* Semantic Theme Utility Overrides */
+    .theme-surface {
+      background-color: var(--bg-surface) !important;
+      border-color: var(--border-subtle) !important;
+      box-shadow: var(--card-shadow);
+    }
+    .theme-surface-alt {
+      background-color: var(--bg-surface-alt) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    .theme-text-primary { color: var(--text-primary) !important; }
+    .theme-text-secondary { color: var(--text-secondary) !important; }
+    .theme-text-muted { color: var(--text-muted) !important; }
+    .theme-border { border-color: var(--border-subtle) !important; }
+    .theme-accent-text { color: var(--accent-primary) !important; }
+    .theme-accent-bg { background-color: var(--accent-primary) !important; }
+    .theme-accent-soft {
+      background-color: var(--accent-soft) !important;
+      color: var(--accent-primary) !important;
+    }
+    .theme-btn-primary {
+      background-color: var(--brand-primary) !important;
+      color: var(--brand-on-primary) !important;
+    }
+    .theme-btn-primary:hover {
+      background-color: var(--brand-primary-hover) !important;
+    }
+
+    /* Dark Mode Overrides for Tailored Elements */
+    [data-theme="midnight-cyber"] .bg-white,
+    [data-theme="midnight-cyber"] .bg-slate-50,
+    [data-theme="midnight-cyber"] .bg-slate-50\/70 {
+      background-color: var(--bg-surface) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    [data-theme="midnight-cyber"] .bg-slate-100 {
+      background-color: var(--bg-surface-alt) !important;
+      color: var(--text-primary) !important;
+    }
+    [data-theme="midnight-cyber"] .text-midnight-900,
+    [data-theme="midnight-cyber"] .text-midnight-800 {
+      color: var(--text-primary) !important;
+    }
+    [data-theme="midnight-cyber"] .text-slate-600,
+    [data-theme="midnight-cyber"] .text-slate-700 {
+      color: var(--text-secondary) !important;
+    }
+    [data-theme="midnight-cyber"] .text-slate-400,
+    [data-theme="midnight-cyber"] .text-slate-500 {
+      color: var(--text-muted) !important;
+    }
+    [data-theme="midnight-cyber"] .border-slate-200,
+    [data-theme="midnight-cyber"] .border-slate-200\/70,
+    [data-theme="midnight-cyber"] .border-slate-200\/80,
+    [data-theme="midnight-cyber"] .border-slate-200\/90,
+    [data-theme="midnight-cyber"] .border-slate-100 {
+      border-color: var(--border-subtle) !important;
+    }
+    [data-theme="midnight-cyber"] input,
+    [data-theme="midnight-cyber"] select,
+    [data-theme="midnight-cyber"] textarea {
+      background-color: #0B1221 !important;
+      color: #F8FAFC !important;
+      border-color: #334155 !important;
+    }
+
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    }
+
+    .glass-nav {
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .glass-dark {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+
+    /* Bento Card Hover Lift */
+    .bento-card {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Pulsing live beacon */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      70% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .beacon-ring {
+      animation: pulse-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Animated network line dash */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    .animate-dash {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.2s linear infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-electric-500 selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- =========================================================
+       STICKY MINIMAL NAVIGATION BAR
+  ========================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-10 h-10 rounded-xl theme-btn-primary flex items-center justify-center shadow-md transition-colors duration-300">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emeraldAccent-500 border-2 border-white"></span>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl tracking-tight theme-text-primary">AK<span class="theme-accent-text">Solutions</span></span>
+            <span class="block text-[10px] font-semibold uppercase tracking-widest theme-text-muted -mt-1">UK IT &amp; Cloud</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7">
+          <a href="#expertise" class="text-sm font-medium theme-text-secondary hover:opacity-80 transition-colors">Services</a>
+          <a href="#cloud-hosting" class="text-sm font-medium theme-text-secondary hover:opacity-80 transition-colors">Hosting &amp; Domains</a>
+          <a href="#approach" class="text-sm font-medium theme-text-secondary hover:opacity-80 transition-colors">Methodology</a>
+          <a href="#heritage" class="text-sm font-medium theme-text-secondary hover:opacity-80 transition-colors">About UK</a>
+          <a href="#contact" class="text-sm font-medium theme-text-secondary hover:opacity-80 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Action Buttons & Multi-Theme Switcher -->
+        <div class="hidden md:flex items-center gap-3">
+          <!-- Multi-Theme Dropdown Pill -->
+          <div class="relative" id="nav-theme-wrapper">
+            <button onclick="toggleThemeDropdown()" id="nav-theme-btn" aria-label="Switch Color Theme" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl theme-surface border text-xs font-semibold theme-text-primary hover:opacity-90 transition-all shadow-sm">
+              <span id="nav-theme-dot" class="w-3 h-3 rounded-full bg-sky-500 ring-2 ring-offset-1 ring-sky-500/30"></span>
+              <span id="nav-theme-label">Executive Light</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60"></i>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div id="nav-theme-menu" class="hidden absolute right-0 mt-2.5 w-60 rounded-2xl theme-surface border shadow-2xl p-2 z-50">
+              <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider theme-text-muted">Select Interface Theme</div>
+              <div class="space-y-1 mt-1" id="nav-theme-options">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openEstimatorModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl theme-btn-primary text-sm font-semibold shadow-sm hover:shadow-glow transition-all duration-300 active:scale-[0.98]">
+            <span>Project Estimator</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl theme-text-primary hover:bg-slate-100/50 transition-colors">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden theme-surface border-b px-4 pt-2 pb-6 shadow-xl">
+      <div class="flex flex-col space-y-2">
+        <a href="#expertise" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium theme-text-primary">Services &amp; Capabilities</a>
+        <a href="#cloud-hosting" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium theme-text-primary">Hosting &amp; Domains</a>
+        <a href="#approach" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium theme-text-primary">Agile Methodology</a>
+        <a href="#heritage" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium theme-text-primary">UK Heritage &amp; SLA</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium theme-text-primary">Contact Us</a>
+        
+        <!-- Mobile Theme Switcher Grid -->
+        <div class="pt-3 mt-1 border-t theme-border">
+          <div class="px-2 pb-2 text-[11px] font-bold uppercase tracking-wider theme-text-muted">Switch Visual Theme</div>
+          <div id="mobile-theme-grid" class="grid grid-cols-2 gap-2 px-1">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <div class="pt-3 border-t theme-border">
+          <button onclick="openEstimatorModal(); toggleMobileMenu();" class="w-full py-3.5 px-5 rounded-xl theme-btn-primary font-semibold text-sm flex items-center justify-center gap-2 shadow-md">
+            <span>Start a Project / Scope Estimator</span>
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION
+  ========================================================== -->
+  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-grid-pattern overflow-hidden">
+    <!-- Subtle ambient radial gradients -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-tr from-electric-500/10 via-emeraldAccent-500/5 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Hero Left Copy -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Status Pill Badge -->
+          <div class="reveal inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-sm">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="beacon-ring absolute inline-flex h-full w-full rounded-full bg-emeraldAccent-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldAccent-500"></span>
+            </span>
+            <span class="text-xs sm:text-sm font-semibold text-midnight-800 tracking-tight">
+              UK IT Consultancy &amp; Managed Cloud &bull; <span class="text-electric-600">Est. 2008</span>
+            </span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="reveal delay-100 font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] theme-text-primary tracking-tight leading-[1.12]">
+            Enterprise IT, Cloud &amp; Digital Engineering <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-500">Built for Scale.</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="reveal delay-200 text-base sm:text-lg theme-text-secondary leading-relaxed max-w-2xl">
+            From resilient Cisco &amp; Palo Alto networks to cloud-native AWS/Azure migrations, custom software engineering, and high-availability UK hosting—we deliver transparent, senior-led technology solutions built to scale.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="reveal delay-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+            <button onclick="openEstimatorModal()" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl theme-btn-primary font-semibold text-sm sm:text-base shadow-soft hover:shadow-xl transition-all duration-300 group">
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+              <span>Launch Scope Estimator</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+            <a href="#expertise" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl theme-surface border font-semibold text-sm sm:text-base theme-text-primary shadow-sm hover:opacity-90 transition-all duration-300">
+              <span>Explore Services</span>
+            </a>
+          </div>
+
+          <!-- Quick Trust Bar -->
+          <div class="reveal delay-400 pt-4 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs sm:text-sm text-slate-500 font-medium">
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emeraldAccent-500"></i>
+              <span>UK Registered (#06663982)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-electric-500"></i>
+              <span>&lt; 2hr UK Support Response</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldAccent-500"></i>
+              <span>Zero Hidden Fees</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right: Interactive Live System & Architecture Preview Card -->
+        <div class="lg:col-span-5 reveal delay-200">
+          <div class="relative rounded-3xl bg-midnight-900 text-white p-6 sm:p-7 shadow-2xl border border-slate-800 overflow-hidden">
+            <!-- Top Decorative Glow -->
+            <div class="absolute -top-24 -right-24 w-56 h-56 bg-electric-500/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-56 h-56 bg-emeraldAccent-500/15 rounded-full blur-2xl pointer-events-none"></div>
+
+            <!-- Card Header -->
+            <div class="flex items-center justify-between pb-5 border-b border-slate-800/90">
+              <div class="flex items-center gap-3">
+                <div class="flex gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emeraldAccent-500/80"></span>
+                </div>
+                <span class="text-xs font-mono text-slate-400">aksol-core-telemetry.uk</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emeraldAccent-500/15 text-emeraldAccent-400 text-[11px] font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent-400 animate-pulse"></span>
+                ALL SYSTEMS NOMINAL
+              </span>
+            </div>
+
+            <!-- Interactive Environment Switcher inside Preview Card -->
+            <div class="mt-5">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                <span>Active Architecture Topology</span>
+                <span id="live-latency-badge" class="font-mono text-electric-400">11ms UK-LON</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 p-1 rounded-xl bg-midnight-950/90 border border-slate-800">
+                <button onclick="switchTelemetryView('hybrid')" id="tel-btn-hybrid" class="tel-tab py-1.5 px-2 rounded-lg text-xs font-semibold bg-electric-600 text-white transition-all">Hybrid Cloud</button>
+                <button onclick="switchTelemetryView('security')" id="tel-btn-security" class="tel-tab py-1.5 px-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">Zero-Trust Net</button>
+                <button onclick="switchTelemetryView('data')" id="tel-btn-data" class="tel-tab py-1.5 px-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">Data &amp; BI</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Topology Visualization -->
+            <div id="telemetry-display" class="mt-5 p-4 rounded-2xl bg-midnight-950/70 border border-slate-800/80 space-y-4">
+              <!-- Populated & updated dynamically via JS -->
+            </div>
+
+            <!-- Bottom Key Metrics Row -->
+            <div class="grid grid-cols-3 gap-3 mt-5 pt-5 border-t border-slate-800/90">
+              <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                <div class="text-[11px] text-slate-400">Core SLA Uptime</div>
+                <div class="font-display font-bold text-lg sm:text-xl text-white mt-0.5">99.99%</div>
+                <div class="text-[10px] text-emeraldAccent-400 mt-0.5">Redundant UK Nodes</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                <div class="text-[11px] text-slate-400">Certified Stack</div>
+                <div class="font-display font-bold text-sm sm:text-base text-white mt-1 leading-tight">Cisco &bull; AWS &bull; Azure</div>
+                <div class="text-[10px] text-electric-400 mt-0.5">Palo Alto &amp; Fortinet</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                <div class="text-[11px] text-slate-400">UK Desk Ack</div>
+                <div class="font-display font-bold text-lg sm:text-xl text-white mt-0.5">&lt; 2 hrs</div>
+                <div class="text-[10px] text-emeraldAccent-400 mt-0.5">2–4h Resolution</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CORE EXPERTISE INTERACTIVE BENTO GRID
+  ========================================================== -->
+  <section id="expertise" class="py-20 lg:py-28 bg-white border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="max-w-3xl reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-electric-500/10 text-electric-600 text-xs font-bold uppercase tracking-wider mb-4">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span>Core Capabilities</span>
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-midnight-900 tracking-tight">
+          End-to-End Technology Pillars Engineered for Resilience.
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+          Select any capability pillar below to inspect our technical deliverables, certified hardware/cloud partners, and real-world deployment architecture.
+        </p>
+      </div>
+
+      <!-- Interactive Bento Grid (5 Pillars) -->
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+        
+        <!-- Pillar 1: Networking & Cloud Computing (Spans 3 cols on lg) -->
+        <div onclick="selectPillar('networking')" id="card-networking" class="bento-card reveal lg:col-span-3 cursor-pointer rounded-3xl p-7 bg-slate-50 border-2 border-electric-500 shadow-card-hover relative overflow-hidden group">
+          <div class="flex items-start justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-midnight-900 text-electric-400 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+              <i data-lucide="network" class="w-6 h-6"></i>
+            </div>
+            <span class="pillar-badge px-3 py-1 rounded-full text-xs font-semibold bg-electric-500 text-white">Active View</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-midnight-900 mt-6">Networking &amp; Cloud Computing</h3>
+          <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">
+            Enterprise LAN/WAN design, structured cabling, next-gen perimeter firewalls, and hybrid AWS / Microsoft Azure cloud migrations.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">Cisco &amp; HP</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">AWS &amp; MS Azure</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">Palo Alto &amp; Fortinet</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">Structured Cabling</span>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Web & Application Development (Spans 3 cols on lg) -->
+        <div onclick="selectPillar('software')" id="card-software" class="bento-card reveal delay-100 lg:col-span-3 cursor-pointer rounded-3xl p-7 bg-slate-50/70 hover:bg-white border-2 border-slate-200/80 hover:border-electric-400 shadow-card hover:shadow-card-hover relative overflow-hidden group">
+          <div class="flex items-start justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-electric-500/10 text-electric-600 flex items-center justify-center group-hover:bg-midnight-900 group-hover:text-electric-400 transition-colors">
+              <i data-lucide="code-2" class="w-6 h-6"></i>
+            </div>
+            <span class="pillar-badge px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/70 text-slate-600 group-hover:bg-electric-500/10 group-hover:text-electric-600 transition-colors">Inspect Details &rarr;</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-midnight-900 mt-6">Web &amp; Application Development</h3>
+          <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">
+            Bespoke web platforms, cross-platform mobile apps, internal workflow automation tools, and conversion-engineered UI/UX design.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">Custom Software</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">Web &amp; Mobile Apps</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">UI/UX Systems</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">API Integrations</span>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Data Engineering & BI (Spans 2 cols on lg) -->
+        <div onclick="selectPillar('data')" id="card-data" class="bento-card reveal lg:col-span-2 cursor-pointer rounded-3xl p-7 bg-slate-50/70 hover:bg-white border-2 border-slate-200/80 hover:border-electric-400 shadow-card hover:shadow-card-hover relative overflow-hidden group">
+          <div class="flex items-start justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-emeraldAccent-500/10 text-emeraldAccent-600 flex items-center justify-center group-hover:bg-midnight-900 group-hover:text-emeraldAccent-400 transition-colors">
+              <i data-lucide="database" class="w-6 h-6"></i>
+            </div>
+            <span class="pillar-badge px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/70 text-slate-600">Inspect &rarr;</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-midnight-900 mt-6">Data Engineering &amp; BI</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Automated ETL/ELT pipelines, cloud warehouse migrations, and executive Business Intelligence reporting dashboards.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">ETL / ELT</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">Cloud Warehouses</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">BI Analytics</span>
+          </div>
+        </div>
+
+        <!-- Pillar 4: Managed Hosting & Domains (Spans 2 cols on lg) -->
+        <div onclick="selectPillar('hosting')" id="card-hosting" class="bento-card reveal delay-100 lg:col-span-2 cursor-pointer rounded-3xl p-7 bg-slate-50/70 hover:bg-white border-2 border-slate-200/80 hover:border-electric-400 shadow-card hover:shadow-card-hover relative overflow-hidden group">
+          <div class="flex items-start justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-electric-500/10 text-electric-600 flex items-center justify-center group-hover:bg-midnight-900 group-hover:text-electric-400 transition-colors">
+              <i data-lucide="server" class="w-6 h-6"></i>
+            </div>
+            <span class="pillar-badge px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/70 text-slate-600">Inspect &rarr;</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-midnight-900 mt-6">Managed Hosting &amp; Domains</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            NVMe cPanel Linux hosting, isolated Business Cloud VPS, bare-metal dedicated servers, and instant .UK domain registration.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">cPanel Linux</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">Cloud VPS</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">.UK Registrar</span>
+          </div>
+        </div>
+
+        <!-- Pillar 5: Agile Project Management (Spans 2 cols on lg) -->
+        <div onclick="selectPillar('agile')" id="card-agile" class="bento-card reveal delay-200 lg:col-span-2 cursor-pointer rounded-3xl p-7 bg-slate-50/70 hover:bg-white border-2 border-slate-200/80 hover:border-electric-400 shadow-card hover:shadow-card-hover relative overflow-hidden group">
+          <div class="flex items-start justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center group-hover:bg-midnight-900 group-hover:text-indigo-400 transition-colors">
+              <i data-lucide="kanban" class="w-6 h-6"></i>
+            </div>
+            <span class="pillar-badge px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/70 text-slate-600">Inspect &rarr;</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-midnight-900 mt-6">Agile Project Management</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+            Certified Scrum Masters, iterative sprint planning, technical backlog grooming, and risk-mitigated enterprise delivery.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">Sprint Planning</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">Scrum Delivery</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700">IT Governance</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Interactive Capability Detail Drawer / Panel -->
+      <div id="pillar-detail-panel" class="mt-8 rounded-3xl bg-midnight-900 text-white p-7 sm:p-9 shadow-xl border border-slate-800 transition-all duration-300">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE HOSTING & INFRASTRUCTURE CONFIGURATOR + .UK DOMAIN CHECKER
+  ========================================================== -->
+  <section id="cloud-hosting" class="py-20 lg:py-28 bg-slate-50 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header & Billing Toggle -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldAccent-500/10 text-emeraldAccent-600 text-xs font-bold uppercase tracking-wider mb-4">
+            <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
+            <span>AK Domains &amp; Managed Infrastructure</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-midnight-900 tracking-tight">
+            Transparent Cloud Hosting &amp; Dedicated Servers.
+          </h2>
+          <p class="mt-3 text-slate-600 text-base sm:text-lg">
+            High-speed NVMe UK data centres with automated daily backups, free SSL, DDoS mitigation, and zero surprise renewal hikes.
+          </p>
+        </div>
+
+        <!-- Monthly vs Annual Billing Switcher -->
+        <div class="inline-flex items-center p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm self-start lg:self-auto">
+          <button onclick="setBillingCycle('monthly')" id="bill-monthly" class="px-4 py-2 rounded-xl text-sm font-semibold bg-midnight-900 text-white transition-all">
+            Monthly
+          </button>
+          <button onclick="setBillingCycle('annual')" id="bill-annual" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-midnight-900 transition-all flex items-center gap-2">
+            <span>Annual</span>
+            <span class="px-2 py-0.5 rounded-full bg-emeraldAccent-500/15 text-emeraldAccent-600 text-[11px] font-bold">Save 20%</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hosting Tier Category Tabs -->
+      <div class="mt-10 flex flex-wrap gap-3 reveal">
+        <button onclick="setHostingCategory('cpanel')" id="cat-cpanel" class="host-cat-btn px-5 py-3 rounded-2xl text-sm font-semibold bg-electric-600 text-white shadow-md transition-all flex items-center gap-2">
+          <i data-lucide="globe" class="w-4 h-4"></i>
+          <span>Shared cPanel Linux</span>
+        </button>
+        <button onclick="setHostingCategory('vps')" id="cat-vps" class="host-cat-btn px-5 py-3 rounded-2xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-electric-400 transition-all flex items-center gap-2">
+          <i data-lucide="cpu" class="w-4 h-4 text-electric-500"></i>
+          <span>Business Cloud VPS</span>
+        </button>
+        <button onclick="setHostingCategory('dedicated')" id="cat-dedicated" class="host-cat-btn px-5 py-3 rounded-2xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-electric-400 transition-all flex items-center gap-2">
+          <i data-lucide="server-cog" class="w-4 h-4 text-emeraldAccent-500"></i>
+          <span>Dedicated Bare-Metal</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Plans Grid -->
+      <div id="hosting-plans-grid" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Interactive .UK / .CO.UK / .COM Domain Availability Checker Bar -->
+      <div class="mt-14 rounded-3xl bg-midnight-900 text-white p-7 sm:p-9 shadow-xl border border-slate-800 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-2">
+            <div class="inline-flex items-center gap-2 text-electric-400 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i>
+              <span>AK Domains Instant Lookup</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white">Secure Your UK Brand Identity</h3>
+            <p class="text-slate-400 text-sm">
+              Accredited domain registration with full DNS management, WHOIS privacy, and instant SSL provisioning.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form onsubmit="handleDomainSearch(event)" class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <input 
+                  type="text" 
+                  id="domain-input" 
+                  placeholder="Enter your business name (e.g. yorkshire-logistics)" 
+                  class="w-full pl-5 pr-4 py-4 rounded-2xl bg-midnight-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-electric-500 text-sm sm:text-base transition-colors"
+                  required
+                />
+              </div>
+              <button type="submit" class="px-7 py-4 rounded-2xl bg-electric-500 hover:bg-electric-400 text-midnight-950 font-bold text-sm sm:text-base transition-all shadow-glow flex items-center justify-center gap-2 whitespace-nowrap">
+                <span>Check Availability</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            <!-- Domain Results Output -->
+            <div id="domain-results" class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <!-- Default quick preview badges -->
+              <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+                <span class="font-mono text-slate-300">.co.uk</span>
+                <span class="font-semibold text-emeraldAccent-400">&pound;8.99/yr</span>
+              </div>
+              <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+                <span class="font-mono text-slate-300">.uk</span>
+                <span class="font-semibold text-emeraldAccent-400">&pound;8.99/yr</span>
+              </div>
+              <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+                <span class="font-mono text-slate-300">.com</span>
+                <span class="font-semibold text-electric-400">&pound;12.99/yr</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       AGILE DELIVERY APPROACH SECTION
+  ========================================================== -->
+  <section id="approach" class="py-20 lg:py-28 bg-white border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-midnight-900/5 text-midnight-900 text-xs font-bold uppercase tracking-wider mb-4">
+          <i data-lucide="git-branch" class="w-3.5 h-3.5 text-electric-600"></i>
+          <span>How We Deliver</span>
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-midnight-900 tracking-tight">
+          Senior Engineers. Iterative Sprints. Zero Guesswork.
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg">
+          Whether deploying a multi-site Palo Alto firewall mesh or building a custom SaaS platform, our four-stage framework keeps budgets predictable and milestones visible.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Step 1 -->
+        <div class="reveal p-7 rounded-3xl bg-slate-50 border border-slate-200/80 relative">
+          <span class="font-display font-extrabold text-4xl text-slate-200">01</span>
+          <h3 class="font-display font-bold text-lg text-midnight-900 mt-3">Discovery &amp; Audit</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Deep-dive infrastructure audit, security posture assessment, and technical scoping with fixed-price clarity.
+          </p>
+        </div>
+        <!-- Step 2 -->
+        <div class="reveal delay-100 p-7 rounded-3xl bg-slate-50 border border-slate-200/80 relative">
+          <span class="font-display font-extrabold text-4xl text-slate-200">02</span>
+          <h3 class="font-display font-bold text-lg text-midnight-900 mt-3">Architecture Blueprint</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Detailed network topologies, cloud Terraform/IaC specs, or interactive UI/UX prototypes signed off before build.
+          </p>
+        </div>
+        <!-- Step 3 -->
+        <div class="reveal delay-200 p-7 rounded-3xl bg-slate-50 border border-slate-200/80 relative">
+          <span class="font-display font-extrabold text-4xl text-slate-200">03</span>
+          <h3 class="font-display font-bold text-lg text-midnight-900 mt-3">Agile Build &amp; Migration</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Two-week sprint cycles with staging previews, automated testing, and zero-downtime cutover windows.
+          </p>
+        </div>
+        <!-- Step 4 -->
+        <div class="reveal delay-300 p-7 rounded-3xl bg-slate-50 border border-slate-200/80 relative">
+          <span class="font-display font-extrabold text-4xl text-slate-200">04</span>
+          <h3 class="font-display font-bold text-lg text-midnight-900 mt-3">24/7 UK Managed Care</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Proactive monitoring, automated patching, and direct access to Wakefield-based engineers with &lt;2h response.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TRUST & UK HERITAGE SECTION (ANIMATED COUNTERS)
+  ========================================================== -->
+  <section id="heritage" class="py-20 lg:py-28 bg-midnight-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-electric-400 text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+            <span>UK Heritage &amp; Accountability</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight">
+            Trusted by UK Enterprises &amp; Growing Businesses Since 2008.
+          </h2>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Headquartered at Calder Park, Wakefield, AK Solutions combines over 18 years of hands-on systems engineering with honest, transparent commercial terms. You speak directly to the engineers architecting your systems—never tiered call-centre scripts.
+          </p>
+
+          <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+              <i data-lucide="building-2" class="w-5 h-5 text-electric-400 shrink-0 mt-0.5"></i>
+              <div>
+                <div class="font-semibold text-sm text-white">Companies House Verified</div>
+                <div class="text-xs text-slate-400 mt-0.5">Registered in England &amp; Wales: #06663982</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+              <i data-lucide="receipt" class="w-5 h-5 text-emeraldAccent-400 shrink-0 mt-0.5"></i>
+              <div>
+                <div class="font-semibold text-sm text-white">Transparent Pricing</div>
+                <div class="text-xs text-slate-400 mt-0.5">Itemised proposals with zero hidden retainers</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated SLA & Heritage Stat Cards -->
+        <div class="lg:col-span-6 grid grid-cols-2 gap-5 reveal delay-200">
+          <div class="p-6 sm:p-8 rounded-3xl bg-white/[0.05] border border-white/10 backdrop-blur-sm">
+            <div class="text-electric-400 font-display font-extrabold text-4xl sm:text-5xl">
+              <span class="counter" data-target="18">0</span>+
+            </div>
+            <div class="font-semibold text-white mt-2">Years in Operation</div>
+            <p class="text-xs text-slate-400 mt-1">Continuous UK delivery since 2008</p>
+          </div>
+
+          <div class="p-6 sm:p-8 rounded-3xl bg-white/[0.05] border border-white/10 backdrop-blur-sm">
+            <div class="text-emeraldAccent-400 font-display font-extrabold text-4xl sm:text-5xl">
+              1–2<span class="text-2xl sm:text-3xl">hr</span>
+            </div>
+            <div class="font-semibold text-white mt-2">Ticket Acknowledgement</div>
+            <p class="text-xs text-slate-400 mt-1">Direct engineer triage in UK hours</p>
+          </div>
+
+          <div class="p-6 sm:p-8 rounded-3xl bg-white/[0.05] border border-white/10 backdrop-blur-sm">
+            <div class="text-emeraldAccent-400 font-display font-extrabold text-4xl sm:text-5xl">
+              2–4<span class="text-2xl sm:text-3xl">hr</span>
+            </div>
+            <div class="font-semibold text-white mt-2">Target Resolution</div>
+            <p class="text-xs text-slate-400 mt-1">Rapid incident remediation SLA</p>
+          </div>
+
+          <div class="p-6 sm:p-8 rounded-3xl bg-white/[0.05] border border-white/10 backdrop-blur-sm">
+            <div class="text-electric-400 font-display font-extrabold text-4xl sm:text-5xl">
+              <span class="counter" data-target="99.9">0</span>%
+            </div>
+            <div class="font-semibold text-white mt-2">Infrastructure Uptime</div>
+            <p class="text-xs text-slate-400 mt-1">Resilient multi-homed UK hosting</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTACT & QUICK CONSULTATION SECTION
+  ========================================================== -->
+  <section id="contact" class="py-20 lg:py-28 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-white border border-slate-200/90 shadow-soft overflow-hidden grid grid-cols-1 lg:grid-cols-12 reveal">
+        
+        <!-- Left Info Column -->
+        <div class="lg:col-span-5 bg-midnight-900 text-white p-8 sm:p-10 flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-500/15 text-electric-400 text-xs font-bold uppercase tracking-wider">
+              Let's Talk Architecture
+            </div>
+            <h2 class="font-display font-extrabold text-3xl tracking-tight">
+              Ready to Modernise Your IT &amp; Cloud Stack?
+            </h2>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Book a no-obligation technical discovery call with our Wakefield consultancy team or use our interactive scope estimator to model your project.
+            </p>
+
+            <div class="space-y-4 pt-4 text-sm">
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-electric-400">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">UK Head Office</div>
+                  <div class="text-slate-400 mt-0.5">Calder Park, Wakefield, West Yorkshire, United Kingdom</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-emeraldAccent-400">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">Direct Enquiries</div>
+                  <div class="text-slate-400 mt-0.5">hello@aksol.com &bull; support@aksol.com</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-electric-400">
+                  <i data-lucide="phone" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-white">UK Telephone Desk</div>
+                  <div class="text-slate-400 mt-0.5">+44 (0) 1924 910 000 (Mon–Fri, 08:30–18:00 GMT)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 pt-6 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span>AK Solutions Ltd</span>
+            <span>Co. No. 06663982</span>
+          </div>
+        </div>
+
+        <!-- Right Interactive Consultation Form -->
+        <div class="lg:col-span-7 p-8 sm:p-10">
+          <form onsubmit="handleContactSubmit(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Full Name *</label>
+                <input type="text" required placeholder="e.g. Sarah Jenkins" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-midnight-900 focus:outline-none focus:border-electric-500 focus:bg-white transition-colors" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Work Email *</label>
+                <input type="email" required placeholder="sarah@company.co.uk" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-midnight-900 focus:outline-none focus:border-electric-500 focus:bg-white transition-colors" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Company / Organisation</label>
+                <input type="text" placeholder="Company Ltd" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-midnight-900 focus:outline-none focus:border-electric-500 focus:bg-white transition-colors" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Primary Area of Interest</label>
+                <select id="contact-interest" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-midnight-900 focus:outline-none focus:border-electric-500 focus:bg-white transition-colors">
+                  <option>Networking &amp; Cloud Infrastructure</option>
+                  <option>Custom Web / Mobile Software</option>
+                  <option>Data Engineering &amp; BI</option>
+                  <option>Managed Hosting / VPS / Dedicated</option>
+                  <option>Agile Project Delivery</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Project Brief or Challenge *</label>
+              <textarea id="contact-message" rows="4" required placeholder="Tell us about your current infrastructure, software goals, or timeline..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-midnight-900 focus:outline-none focus:border-electric-500 focus:bg-white transition-colors"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <button type="button" onclick="openEstimatorModal()" class="text-sm font-semibold text-electric-600 hover:text-electric-700 inline-flex items-center gap-1.5">
+                <i data-lucide="calculator" class="w-4 h-4"></i>
+                <span>Need an instant ballpark figure? Try the Estimator</span>
+              </button>
+              <button type="submit" class="px-7 py-3.5 rounded-xl bg-midnight-900 hover:bg-electric-600 text-white font-semibold text-sm shadow-md hover:shadow-glow transition-all flex items-center justify-center gap-2">
+                <span>Request Technical Consultation</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CLEAN EXECUTIVE FOOTER
+  ========================================================== -->
+  <footer class="bg-white border-t border-slate-200 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-100">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-midnight-900 flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <span class="font-display font-extrabold text-xl text-midnight-900">AK<span class="text-electric-500">Solutions</span></span>
+          </div>
+          <p class="text-sm text-slate-500 max-w-sm leading-relaxed">
+            UK-based IT consultancy delivering enterprise networking, cloud engineering, bespoke software, data analytics, and managed hosting since 2008.
+          </p>
+          <div class="text-xs text-slate-400">
+            Calder Park, Wakefield, West Yorkshire, UK &bull; Companies House #06663982
+          </div>
+        </div>
+
+        <!-- Solutions Links -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-midnight-900 uppercase tracking-wider mb-4">Solutions</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li><a href="#expertise" onclick="selectPillar('networking')" class="hover:text-electric-600 transition-colors">Networking &amp; Security</a></li>
+            <li><a href="#expertise" onclick="selectPillar('networking')" class="hover:text-electric-600 transition-colors">AWS &amp; Azure Cloud</a></li>
+            <li><a href="#expertise" onclick="selectPillar('software')" class="hover:text-electric-600 transition-colors">Bespoke Web &amp; Apps</a></li>
+            <li><a href="#expertise" onclick="selectPillar('data')" class="hover:text-electric-600 transition-colors">Data Engineering &amp; BI</a></li>
+            <li><a href="#expertise" onclick="selectPillar('agile')" class="hover:text-electric-600 transition-colors">Agile Delivery</a></li>
+          </ul>
+        </div>
+
+        <!-- AK Ecosystem Sub-brands -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-midnight-900 uppercase tracking-wider mb-4">AK Ecosystem</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li>
+              <a href="#cloud-hosting" class="hover:text-electric-600 transition-colors flex items-center gap-1.5">
+                <span>AK Domains</span>
+                <span class="px-1.5 py-0.5 rounded bg-emeraldAccent-500/10 text-emeraldAccent-600 text-[10px] font-bold">.UK</span>
+              </a>
+            </li>
+            <li>
+              <a href="#expertise" onclick="selectPillar('software')" class="hover:text-electric-600 transition-colors">AK Designer Studio</a>
+            </li>
+            <li>
+              <a href="#cloud-hosting" class="hover:text-electric-600 transition-colors">Managed cPanel &amp; VPS</a>
+            </li>
+            <li>
+              <button onclick="openEstimatorModal()" class="hover:text-electric-600 transition-colors text-left">Project Scope Estimator</button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Governance & SLA -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-midnight-900 uppercase tracking-wider mb-4">Governance</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li><a href="#heritage" class="hover:text-electric-600 transition-colors">SLA Guarantees</a></li>
+            <li><a href="#heritage" class="hover:text-electric-600 transition-colors">UK GDPR &amp; Data Privacy</a></li>
+            <li><a href="#heritage" class="hover:text-electric-600 transition-colors">ISO-Aligned Security</a></li>
+            <li><a href="#contact" class="hover:text-electric-600 transition-colors">Client Support Portal</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; 2008–2026 AK Solutions Ltd. All rights reserved.</p>
+        <p>Redesigned Concept Demonstration &bull; Multi-Theme Interactive Edition</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING QUICK-PALETTE MULTI-THEME SWITCHER WIDGET
+  ========================================================== -->
+  <div id="floating-theme-dock" class="fixed bottom-5 left-5 z-40">
+    <div class="flex items-center gap-1.5 p-1.5 rounded-2xl theme-surface border shadow-2xl backdrop-blur-xl">
+      <div class="hidden sm:flex items-center gap-1.5 pl-2.5 pr-1.5 text-[11px] font-bold uppercase tracking-wider theme-text-muted">
+        <i data-lucide="palette" class="w-3.5 h-3.5 theme-accent-text"></i>
+        <span>Theme</span>
+      </div>
+      <div id="floating-theme-pills" class="flex items-center gap-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE COST & SCOPE ESTIMATOR MODAL
+  ========================================================== -->
+  <div id="estimator-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-midnight-950/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-[fadeIn_0.25s_ease-out]">
+      <!-- Modal Header -->
+      <div class="bg-midnight-900 text-white px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-electric-500/20 text-electric-400 flex items-center justify-center">
+            <i data-lucide="calculator" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg">Interactive Project Scope &amp; Cost Estimator</h3>
+            <p class="text-xs text-slate-400">Configure your requirements for an instant UK engineering estimate</p>
+          </div>
+        </div>
+        <button onclick="closeEstimatorModal()" aria-label="Close Modal" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-7 space-y-6 max-h-[80vh] overflow-y-auto">
+        <!-- Step 1: Select Solution Track -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Select Solution Track</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button type="button" onclick="updateEstimator('track', 'cloud')" id="est-track-cloud" class="est-track-btn p-3 rounded-xl border-2 border-electric-500 bg-electric-500/5 text-left transition-all">
+              <div class="font-bold text-xs text-midnight-900">Cloud &amp; Net</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">AWS/Cisco/Sec</div>
+            </button>
+            <button type="button" onclick="updateEstimator('track', 'software')" id="est-track-software" class="est-track-btn p-3 rounded-xl border-2 border-slate-200 hover:border-electric-400 text-left transition-all">
+              <div class="font-bold text-xs text-midnight-900">Custom App</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Web / Mobile</div>
+            </button>
+            <button type="button" onclick="updateEstimator('track', 'data')" id="est-track-data" class="est-track-btn p-3 rounded-xl border-2 border-slate-200 hover:border-electric-400 text-left transition-all">
+              <div class="font-bold text-xs text-midnight-900">Data &amp; BI</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">ETL / Analytics</div>
+            </button>
+            <button type="button" onclick="updateEstimator('track', 'managed')" id="est-track-managed" class="est-track-btn p-3 rounded-xl border-2 border-slate-200 hover:border-electric-400 text-left transition-all">
+              <div class="font-bold text-xs text-midnight-900">Managed Infra</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">VPS / Dedicated</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Complexity Scale -->
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Environment / Project Scale</label>
+            <span id="est-scale-label" class="text-xs font-bold text-electric-600 bg-electric-500/10 px-2.5 py-0.5 rounded-full">Growth / Multi-Site</span>
+          </div>
+          <input type="range" id="est-scale-slider" min="1" max="3" value="2" oninput="updateEstimator('scale', this.value)" class="w-full accent-electric-600 cursor-pointer" />
+          <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+            <span>1. SME / Starter</span>
+            <span>2. Growth / Multi-Site</span>
+            <span>3. Enterprise Mission-Critical</span>
+          </div>
+        </div>
+
+        <!-- Step 3: Add-on SLA & Governance -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">3. Ongoing Support &amp; Compliance Add-ons</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+              <input type="checkbox" id="est-addon-sla" checked onchange="calculateEstimate()" class="w-4 h-4 accent-electric-600 rounded" />
+              <div class="text-xs">
+                <div class="font-semibold text-midnight-900">24/7 UK Priority SLA (&lt;2h)</div>
+                <div class="text-slate-500">Proactive monitoring &amp; patching</div>
+              </div>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+              <input type="checkbox" id="est-addon-sec" onchange="calculateEstimate()" class="w-4 h-4 accent-electric-600 rounded" />
+              <div class="text-xs">
+                <div class="font-semibold text-midnight-900">Zero-Trust Penetration Audit</div>
+                <div class="text-slate-500">Firewall &amp; compliance hardening</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Dynamic Output Box -->
+        <div class="p-5 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs text-slate-400 uppercase tracking-wider">Estimated Investment Range</div>
+            <div id="est-price-output" class="font-display font-extrabold text-2xl sm:text-3xl text-electric-400 mt-1">
+              &pound;4,500 – &pound;8,200
+            </div>
+            <div id="est-timeline-output" class="text-xs text-emeraldAccent-400 mt-1">
+              Est. Delivery: 3–5 Weeks &bull; Dedicated UK Scrum Lead
+            </div>
+          </div>
+          <button onclick="transferEstimateToContact()" class="px-5 py-3 rounded-xl bg-electric-500 hover:bg-electric-400 text-midnight-950 font-bold text-xs sm:text-sm transition-all whitespace-nowrap">
+            Lock In Proposal &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERACTIVITY & ANIMATION ENGINE
+  ========================================================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // =========================================================
+    // 0. MULTI-THEME SWITCHER SYSTEM (4 CURATED THEMES)
+    // =========================================================
+    const themesCatalog = [
+      {
+        id: 'executive-light',
+        name: 'Executive Light',
+        short: 'Light',
+        swatch: '#0EA5E9',
+        secondary: '#0F172A',
+        desc: 'Clean slate & midnight navy'
+      },
+      {
+        id: 'midnight-cyber',
+        name: 'Midnight Cyber',
+        short: 'Cyber',
+        swatch: '#38BDF8',
+        secondary: '#070B14',
+        desc: 'Obsidian dark & luminous cyan'
+      },
+      {
+        id: 'royal-indigo',
+        name: 'Royal Indigo',
+        short: 'Indigo',
+        swatch: '#6366F1',
+        secondary: '#1E1B4B',
+        desc: 'Cool mist & deep violet-indigo'
+      },
+      {
+        id: 'emerald-fintech',
+        name: 'Emerald FinTech',
+        short: 'Emerald',
+        swatch: '#10B981',
+        secondary: '#064E3B',
+        desc: 'Warm alabaster & forest pine'
+      }
+    ];
+
+    let activeThemeId = localStorage.getItem('aksol_theme') || 'executive-light';
+
+    function applyTheme(themeId, announce = false) {
+      const themeObj = themesCatalog.find(t => t.id === themeId) || themesCatalog[0];
+      activeThemeId = themeObj.id;
+      document.documentElement.setAttribute('data-theme', activeThemeId);
+      localStorage.setItem('aksol_theme', activeThemeId);
+
+      // Update Top Navbar Indicator
+      const navDot = document.getElementById('nav-theme-dot');
+      const navLabel = document.getElementById('nav-theme-label');
+      if (navDot) navDot.style.backgroundColor = themeObj.swatch;
+      if (navLabel) navLabel.textContent = themeObj.name;
+
+      // Render Navbar Dropdown Options
+      const navOptions = document.getElementById('nav-theme-options');
+      if (navOptions) {
+        navOptions.innerHTML = themesCatalog.map(t => {
+          const isSelected = t.id === activeThemeId;
+          return `
+            <button type="button" onclick="applyTheme('${t.id}', true); toggleThemeDropdown(false);" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs transition-all ${isSelected ? 'theme-accent-soft font-bold' : 'theme-text-primary hover:opacity-80'}">
+              <div class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-full border border-white/40 shadow-sm shrink-0" style="background: linear-gradient(135deg, ${t.secondary} 50%, ${t.swatch} 50%);"></span>
+                <div>
+                  <div>${t.name}</div>
+                  <div class="text-[10px] opacity-70 font-normal">${t.desc}</div>
+                </div>
+              </div>
+              ${isSelected ? `<i data-lucide="check" class="w-3.5 h-3.5 shrink-0"></i>` : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Render Mobile Theme Grid
+      const mobileGrid = document.getElementById('mobile-theme-grid');
+      if (mobileGrid) {
+        mobileGrid.innerHTML = themesCatalog.map(t => {
+          const isSelected = t.id === activeThemeId;
+          return `
+            <button type="button" onclick="applyTheme('${t.id}', true)" class="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-all ${isSelected ? 'theme-accent-soft border-current' : 'theme-surface theme-text-primary'}">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${t.swatch};"></span>
+              <span class="truncate">${t.short}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Render Floating Quick-Palette Pills
+      const floatingPills = document.getElementById('floating-theme-pills');
+      if (floatingPills) {
+        floatingPills.innerHTML = themesCatalog.map(t => {
+          const isSelected = t.id === activeThemeId;
+          return `
+            <button type="button" onclick="applyTheme('${t.id}', true)" title="${t.name} (${t.desc})" class="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${isSelected ? 'theme-btn-primary shadow-sm scale-[1.03]' : 'theme-text-secondary hover:opacity-80'}">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 ring-1 ring-white/30" style="background-color: ${t.swatch};"></span>
+              <span class="${isSelected ? 'inline' : 'hidden md:inline'}">${t.short}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      lucide.createIcons();
+      if (announce) {
+        showToast(`Switched interface theme to ${themeObj.name}`, 'info');
+      }
+    }
+
+    function toggleThemeDropdown(forceState) {
+      const menu = document.getElementById('nav-theme-menu');
+      if (!menu) return;
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    // Close theme dropdown on outside click
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('nav-theme-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        toggleThemeDropdown(false);
+      }
+    });
+
+    // Apply persisted or default theme immediately
+    applyTheme(activeThemeId, false);
+
+    // 1. Sticky Navbar Glass Effect on Scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        navbar.classList.add('glass-nav', 'border-slate-200/80', 'shadow-sm');
+        navbar.classList.remove('border-transparent');
+      } else {
+        navbar.classList.remove('glass-nav', 'border-slate-200/80', 'shadow-sm');
+        navbar.classList.add('border-transparent');
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('hidden');
+    }
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Scroll Reveal Observer & Animated Counters
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Counter Animation
+    let countersStarted = false;
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersStarted) {
+          countersStarted = true;
+          document.querySelectorAll('.counter').forEach(counter => {
+            const target = parseFloat(counter.getAttribute('data-target'));
+            const isDecimal = target % 1 !== 0;
+            const duration = 1600;
+            const startTime = performance.now();
+
+            function updateCounter(currentTime) {
+              const elapsed = currentTime - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              // Ease out quart
+              const ease = 1 - Math.pow(1 - progress, 4);
+              const currentVal = target * ease;
+              counter.textContent = isDecimal ? currentVal.toFixed(1) : Math.floor(currentVal);
+              if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+              } else {
+                counter.textContent = target;
+              }
+            }
+            requestAnimationFrame(updateCounter);
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+    const heritageSection = document.getElementById('heritage');
+    if (heritageSection) counterObserver.observe(heritageSection);
+
+    // 3. Hero Live Telemetry Card Switcher
+    const telemetryViews = {
+      hybrid: {
+        latency: '11ms UK-LON',
+        html: `
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-300 font-semibold">AWS &harr; Azure Multi-Region Mesh</span>
+            <span class="text-emeraldAccent-400 font-mono">ENCRYPTED IPSEC</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 items-center text-center py-2">
+            <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700">
+              <div class="text-[10px] text-slate-400">Edge Firewall</div>
+              <div class="text-xs font-bold text-white mt-0.5">Palo Alto PA</div>
+            </div>
+            <div class="flex flex-col items-center">
+              <svg class="w-full h-4 text-electric-400" viewBox="0 0 80 12">
+                <line x1="0" y1="6" x2="80" y2="6" stroke="currentColor" stroke-width="2" class="animate-dash" />
+              </svg>
+              <span class="text-[9px] font-mono text-electric-400">10Gbps BGP</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700">
+              <div class="text-[10px] text-slate-400">UK Cloud Core</div>
+              <div class="text-xs font-bold text-emeraldAccent-400 mt-0.5">Active-Active</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-800">
+            <span>Automated Failover: <strong class="text-white">&lt; 400ms</strong></span>
+            <span>Daily Snapshots: <strong class="text-emeraldAccent-400">Verified</strong></span>
+          </div>
+        `
+      },
+      security: {
+        latency: '0 Threats / 24h',
+        html: `
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-300 font-semibold">Zero-Trust Perimeter &amp; SD-WAN</span>
+            <span class="text-electric-400 font-mono">FORTINET + CISCO</span>
+          </div>
+          <div class="space-y-2 py-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-400">Deep Packet Inspection (DPI)</span>
+              <span class="text-emeraldAccent-400 font-semibold">Active &bull; 100%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+              <div class="w-full h-full bg-gradient-to-r from-electric-500 to-emeraldAccent-400"></div>
+            </div>
+            <div class="flex justify-between text-[11px] pt-1">
+              <span class="text-slate-400">Site-to-Site WireGuard / IPsec Tunnels</span>
+              <span class="text-white font-mono">14/14 UP</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-800">
+            <span>DDoS Mitigation: <strong class="text-white">Always-On</strong></span>
+            <span>UK GDPR Audit: <strong class="text-emeraldAccent-400">Compliant</strong></span>
+          </div>
+        `
+      },
+      data: {
+        latency: '1.4M Rows/min',
+        html: `
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-300 font-semibold">Real-Time ETL &amp; Executive BI</span>
+            <span class="text-emeraldAccent-400 font-mono">PIPELINE HEALTHY</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center py-2">
+            <div class="p-2 rounded-xl bg-slate-900 border border-slate-800">
+              <div class="text-[10px] text-slate-400">Ingestion</div>
+              <div class="text-xs font-bold text-white mt-0.5">ERP / CRM</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-900 border border-electric-500/40">
+              <div class="text-[10px] text-electric-400">Transform</div>
+              <div class="text-xs font-bold text-white mt-0.5">Cloud ELT</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-900 border border-emeraldAccent-500/40">
+              <div class="text-[10px] text-emeraldAccent-400">Reporting</div>
+              <div class="text-xs font-bold text-white mt-0.5">Live BI</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-800">
+            <span>Query Latency: <strong class="text-white">85ms avg</strong></span>
+            <span>Data Integrity: <strong class="text-emeraldAccent-400">99.999%</strong></span>
+          </div>
+        `
+      }
+    };
+
+    function switchTelemetryView(viewKey) {
+      document.querySelectorAll('.tel-tab').forEach(btn => {
+        btn.classList.remove('bg-electric-600', 'text-white', 'font-semibold');
+        btn.classList.add('text-slate-400', 'font-medium');
+      });
+      const activeBtn = document.getElementById(`tel-btn-${viewKey}`);
+      activeBtn.classList.remove('text-slate-400', 'font-medium');
+      activeBtn.classList.add('bg-electric-600', 'text-white', 'font-semibold');
+
+      const data = telemetryViews[viewKey];
+      document.getElementById('live-latency-badge').textContent = data.latency;
+      document.getElementById('telemetry-display').innerHTML = data.html;
+    }
+    // Initialize default telemetry view
+    switchTelemetryView('hybrid');
+
+    // 4. Core Expertise Interactive Bento Detail Drawer
+    const pillarDetails = {
+      networking: {
+        badge: 'Pillar 01 &bull; Infrastructure &amp; Security',
+        title: 'Enterprise Networking, Firewalls & Hybrid Cloud Engineering',
+        summary: 'We architect fault-tolerant on-premise and multi-cloud environments—handling everything from Cat6A/fibre structured cabling to Cisco switching, Palo Alto/Fortinet perimeter security, and seamless AWS/Azure migrations.',
+        deliverables: [
+          'Cisco & HP Enterprise Core Switching, VLAN Segmentation & Wi-Fi 6E',
+          'Palo Alto Networks & Fortinet Next-Gen Firewall Deployment',
+          'AWS & Microsoft Azure Cloud Architecture, Cost Optimisation & Migration',
+          'Structured Data Cabling, Comms Room Audits & Disaster Recovery'
+        ],
+        stack: ['Cisco IOS/Meraki', 'Palo Alto PAN-OS', 'Fortinet FortiGate', 'AWS VPC/EC2', 'Microsoft Azure', 'HP Aruba']
+      },
+      software: {
+        badge: 'Pillar 02 &bull; Digital Product Engineering',
+        title: 'Bespoke Web Platforms, Mobile Applications & UI/UX Design',
+        summary: 'Through AK Solutions and AK Designer, we build high-speed custom software tailored to your exact operational workflows—eliminating clunky spreadsheets and rigid off-the-shelf licensing.',
+        deliverables: [
+          'Custom Web Portals, SaaS Applications & Client Dashboards',
+          'iOS & Android Cross-Platform Mobile App Development',
+          'User-Centric UI/UX Prototyping, Design Systems & Accessibility Audits',
+          'Legacy System Modernisation & Secure REST/GraphQL API Integrations'
+        ],
+        stack: ['React / Next.js', 'Node.js / Python', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Figma UI/UX']
+      },
+      data: {
+        badge: 'Pillar 03 &bull; Data Intelligence',
+        title: 'Modern Data Engineering, Cloud Migrations & BI Reporting',
+        summary: 'Turn siloed operational databases into a single source of truth. We build automated ETL/ELT pipelines and executive dashboards that empower leadership with real-time KPIs.',
+        deliverables: [
+          'Automated ETL/ELT Data Pipelines & Legacy Database Migrations',
+          'Cloud Data Warehouse Design (Snowflake, BigQuery, Azure Synapse)',
+          'Executive Business Intelligence Dashboards (Power BI, Looker, Tableau)',
+          'Data Governance, Cleansing & UK GDPR Compliance Controls'
+        ],
+        stack: ['Python / SQL', 'Power BI', 'Azure Data Factory', 'AWS Glue', 'Snowflake', 'dbt']
+      },
+      hosting: {
+        badge: 'Pillar 04 &bull; Managed UK Infrastructure',
+        title: 'High-Availability cPanel Hosting, Cloud VPS & .UK Domains',
+        summary: 'Powered by enterprise NVMe storage and multi-homed UK network uplinks, our hosting stack delivers rapid page loads, automated off-site backups, and direct engineer support.',
+        deliverables: [
+          'Managed cPanel Linux Hosting with LiteSpeed & Free Wildcard SSL',
+          'Root-Access Business Cloud VPS with Guaranteed vCPU & NVMe RAM',
+          'Custom Bare-Metal Dedicated Servers for High-Compliance Workloads',
+          'Accredited .CO.UK, .UK & .COM Domain Management via AK Domains'
+        ],
+        stack: ['cPanel / WHM', 'CloudLinux OS', 'NVMe RAID-10', 'Imunify360 WAF', 'Daily JetBackup', 'Anycast DNS']
+      },
+      agile: {
+        badge: 'Pillar 05 &bull; Governance &amp; Execution',
+        title: 'Agile Project Management & Technical Delivery Leadership',
+        summary: 'Complex IT transformations fail without disciplined execution. Our certified Scrum Masters and technical project leads keep internal teams and third-party vendors aligned on every sprint.',
+        deliverables: [
+          'End-to-End Agile Sprint Planning, Stand-ups & Backlog Prioritisation',
+          'Technical Vendor Selection, Procurement & SLA Negotiation',
+          'Risk Register Management, Cutover Runbooks & UAT Coordination',
+          'Transparent Weekly Executive Burn-down & Budget Reporting'
+        ],
+        stack: ['Scrum & Kanban', 'Jira / Confluence', 'Azure DevOps', 'PRINCE2 Agile', 'CI/CD Governance']
+      }
+    };
+
+    function selectPillar(key) {
+      // Update card styles
+      document.querySelectorAll('.bento-card').forEach(card => {
+        card.classList.remove('border-electric-500', 'bg-slate-50', 'shadow-card-hover');
+        card.classList.add('border-slate-200/80', 'bg-slate-50/70');
+        const badge = card.querySelector('.pillar-badge');
+        if (badge) {
+          badge.className = 'pillar-badge px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/70 text-slate-600';
+          badge.innerHTML = 'Inspect &rarr;';
+        }
+      });
+
+      const activeCard = document.getElementById(`card-${key}`);
+      if (activeCard) {
+        activeCard.classList.remove('border-slate-200/80', 'bg-slate-50/70');
+        activeCard.classList.add('border-electric-500', 'bg-slate-50', 'shadow-card-hover');
+        const activeBadge = activeCard.querySelector('.pillar-badge');
+        if (activeBadge) {
+          activeBadge.className = 'pillar-badge px-3 py-1 rounded-full text-xs font-semibold bg-electric-500 text-white';
+          activeBadge.textContent = 'Active View';
+        }
+      }
+
+      const info = pillarDetails[key];
+      const panel = document.getElementById('pillar-detail-panel');
+      panel.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-electric-400">${info.badge}</div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">${info.title}</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">${info.summary}</p>
+            <div class="pt-2 flex flex-wrap gap-2">
+              ${info.stack.map(tech => `<span class="px-3 py-1 rounded-lg bg-white/10 border border-white/10 text-xs font-mono text-electric-300">${tech}</span>`).join('')}
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-midnight-950/80 rounded-2xl p-6 border border-slate-800 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-emeraldAccent-400 mb-2">Key Technical Deliverables</div>
+            ${info.deliverables.map(item => `
+              <div class="flex items-start gap-2.5 text-sm text-slate-200">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldAccent-400 shrink-0 mt-0.5"></i>
+                <span>${item}</span>
+              </div>
+            `).join('')}
+            <div class="pt-3">
+              <button onclick="openEstimatorModal()" class="w-full py-3 px-4 rounded-xl bg-electric-500 hover:bg-electric-400 text-midnight-950 font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                <span>Scope This Solution</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+    // Initialize default pillar
+    selectPillar('networking');
+
+    // 5. Interactive Hosting Plans Switcher (Monthly/Annual & Category)
+    let currentBilling = 'monthly';
+    let currentCategory = 'cpanel';
+
+    const hostingCatalog = {
+      cpanel: [
+        {
+          name: 'Starter Business',
+          desc: 'Ideal for brochure websites & UK startups.',
+          monthly: 9.99,
+          annual: 7.99,
+          popular: false,
+          specs: ['25 GB Pure NVMe Storage', '5 Hosted Domains', 'Free Wildcard SSL Certificates', 'Daily Off-Site Automated Backups', 'UK Support (<2h Response)']
+        },
+        {
+          name: 'Pro Commerce',
+          desc: 'High-concurrency WordPress, WooCommerce & agencies.',
+          monthly: 19.99,
+          annual: 15.99,
+          popular: true,
+          specs: ['100 GB Pure NVMe Storage', 'Unlimited Hosted Websites', 'LiteSpeed Cache + Redis Object Cache', 'Imunify360 Proactive Malware Shield', 'Priority UK Engineer Escalation']
+        },
+        {
+          name: 'Enterprise Reseller',
+          desc: 'Isolated cPanel accounts with WHM white-label control.',
+          monthly: 39.99,
+          annual: 31.99,
+          popular: false,
+          specs: ['250 GB Pure NVMe Storage', 'Up to 30 Isolated cPanel Accounts', 'Full WHM White-Label Branding', 'Dedicated IPv4 + Anycast DNS', '24/7 Server Health Monitoring']
+        }
+      ],
+      vps: [
+        {
+          name: 'Cloud VPS-2',
+          desc: 'Dedicated compute for custom apps & staging.',
+          monthly: 35,
+          annual: 28,
+          popular: false,
+          specs: ['2 Dedicated vCPU Cores', '4 GB DDR5 ECC RAM', '80 GB NVMe RAID-10 Storage', 'Full Root SSH + Choice of Linux OS', '10 Gbps Redundant UK Uplink']
+        },
+        {
+          name: 'Cloud VPS-4 Managed',
+          desc: 'Our most popular managed cloud server for SMEs.',
+          monthly: 69,
+          annual: 55,
+          popular: true,
+          specs: ['4 Dedicated vCPU Cores', '8 GB DDR5 ECC RAM', '160 GB NVMe RAID-10 Storage', 'Fully Managed OS Patching & Firewall', 'Automated Daily Snapshot Backups']
+        },
+        {
+          name: 'Cloud VPS-8 Scale',
+          desc: 'High-throughput databases, ERPs & API clusters.',
+          monthly: 129,
+          annual: 103,
+          popular: false,
+          specs: ['8 Dedicated vCPU Cores', '16 GB DDR5 ECC RAM', '320 GB NVMe RAID-10 Storage', 'Private VLAN & Load Balancer Ready', '24/7 Proactive SLA Monitoring']
+        }
+      ],
+      dedicated: [
+        {
+          name: 'Bare-Metal Xeon E',
+          desc: 'Single-tenant hardware with zero noisy neighbours.',
+          monthly: 149,
+          annual: 119,
+          popular: false,
+          specs: ['Intel Xeon 6-Core / 12-Thread', '32 GB ECC DDR4 Memory', '2x 1TB Enterprise NVMe (RAID-1)', 'Hardware IPMI / KVM-over-IP', 'UK Tier-3 Data Centre']
+        },
+        {
+          name: 'Bare-Metal EPYC Pro',
+          desc: 'Mission-critical virtualisation & enterprise workloads.',
+          monthly: 249,
+          annual: 199,
+          popular: true,
+          specs: ['AMD EPYC 16-Core / 32-Thread', '64 GB ECC DDR5 Memory', '2x 2TB Enterprise NVMe (RAID-1)', 'Dedicated Hardware Firewall Option', '2-Hour Hardware Replacement SLA']
+        },
+        {
+          name: 'Custom Hybrid Cluster',
+          desc: 'Tailored multi-node HA architecture with private SAN.',
+          monthly: 449,
+          annual: 359,
+          popular: false,
+          specs: ['Dual-Node Active-Active Compute', '128 GB+ ECC RAM Per Node', 'Managed Palo Alto / Fortinet Edge', 'Direct AWS / Azure Private Interconnect', 'Named Senior Solutions Architect']
+        }
+      ]
+    };
+
+    function setBillingCycle(cycle) {
+      currentBilling = cycle;
+      const mBtn = document.getElementById('bill-monthly');
+      const aBtn = document.getElementById('bill-annual');
+      if (cycle === 'monthly') {
+        mBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-midnight-900 text-white transition-all';
+        aBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-midnight-900 transition-all flex items-center gap-2';
+      } else {
+        aBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-midnight-900 text-white transition-all flex items-center gap-2';
+        mBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-midnight-900 transition-all';
+      }
+      renderHostingPlans();
+    }
+
+    function setHostingCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.host-cat-btn').forEach(btn => {
+        btn.className = 'host-cat-btn px-5 py-3 rounded-2xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-electric-400 transition-all flex items-center gap-2';
+      });
+      const activeBtn = document.getElementById(`cat-${cat}`);
+      activeBtn.className = 'host-cat-btn px-5 py-3 rounded-2xl text-sm font-semibold bg-electric-600 text-white shadow-md transition-all flex items-center gap-2';
+      renderHostingPlans();
+    }
+
+    function renderHostingPlans() {
+      const plans = hostingCatalog[currentCategory];
+      const grid = document.getElementById('hosting-plans-grid');
+      grid.innerHTML = plans.map(plan => {
+        const price = currentBilling === 'monthly' ? plan.monthly : plan.annual;
+        const formattedPrice = Number.isInteger(price) ? price : price.toFixed(2);
+        const cardBorder = plan.popular ? 'border-2 border-electric-500 shadow-card-hover relative' : 'border border-slate-200/90 shadow-card';
+        return `
+          <div class="rounded-3xl bg-white p-7 flex flex-col justify-between ${cardBorder} transition-all duration-300 hover:-translate-y-1">
+            ${plan.popular ? `<span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-electric-500 text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">Most Popular</span>` : ''}
+            <div>
+              <h3 class="font-display font-bold text-xl text-midnight-900">${plan.name}</h3>
+              <p class="text-xs text-slate-500 mt-1">${plan.desc}</p>
+              <div class="mt-6 pb-6 border-b border-slate-100 flex items-baseline gap-1.5">
+                <span class="font-display font-extrabold text-4xl text-midnight-900">&pound;${formattedPrice}</span>
+                <span class="text-xs font-medium text-slate-500">/ month ${currentBilling === 'annual' ? '(billed annually)' : ''}</span>
+              </div>
+              <ul class="mt-6 space-y-3">
+                ${plan.specs.map(spec => `
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <i data-lucide="check" class="w-4 h-4 text-emeraldAccent-500 shrink-0 mt-0.5"></i>
+                    <span>${spec}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <button onclick="selectHostingPlan('${plan.name}', '${formattedPrice}')" class="mt-8 w-full py-3.5 px-5 rounded-xl ${plan.popular ? 'bg-midnight-900 hover:bg-electric-600 text-white' : 'bg-slate-100 hover:bg-midnight-900 text-midnight-900 hover:text-white'} font-semibold text-sm transition-colors">
+              Deploy ${plan.name}
+            </button>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+    renderHostingPlans();
+
+    function selectHostingPlan(planName, price) {
+      const interestSelect = document.getElementById('contact-interest');
+      const msgBox = document.getElementById('contact-message');
+      if (interestSelect) interestSelect.value = 'Managed Hosting / VPS / Dedicated';
+      if (msgBox) msgBox.value = `Hi AK Solutions team, I would like to provision the "${planName}" plan (£${price}/mo, ${currentBilling} billing). Please share onboarding details.`;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Selected ${planName} — pre-filled your enquiry below.`, 'success');
+    }
+
+    // 6. Interactive Domain Availability Checker
+    function handleDomainSearch(e) {
+      e.preventDefault();
+      const rawInput = document.getElementById('domain-input').value.trim().toLowerCase();
+      if (!rawInput) return;
+
+      // Strip existing TLD if user typed one
+      const cleanBase = rawInput.replace(/\.(co\.uk|uk|com|org\.uk|net|io)$/i, '').replace(/[^a-z0-9-]/g, '');
+      if (!cleanBase) {
+        showToast('Please enter a valid domain name using letters or numbers.', 'info');
+        return;
+      }
+
+      const tlds = [
+        { ext: '.co.uk', price: '£8.99/yr', available: true },
+        { ext: '.uk', price: '£8.99/yr', available: true },
+        { ext: '.com', price: '£12.99/yr', available: cleanBase.length > 5 }
+      ];
+
+      const resultsContainer = document.getElementById('domain-results');
+      resultsContainer.innerHTML = tlds.map(item => `
+        <div class="flex items-center justify-between px-4 py-3 rounded-xl ${item.available ? 'bg-emeraldAccent-500/10 border border-emeraldAccent-500/30' : 'bg-white/[0.03] border border-white/10 opacity-60'} text-xs">
+          <div class="truncate pr-2">
+            <span class="font-mono font-bold text-white">${cleanBase}${item.ext}</span>
+            <span class="block text-[10px] ${item.available ? 'text-emeraldAccent-400' : 'text-rose-400'}">${item.available ? 'Available Now' : 'Registered'}</span>
+          </div>
+          ${item.available 
+            ? `<button type="button" onclick="reserveDomain('${cleanBase}${item.ext}')" class="px-2.5 py-1.5 rounded-lg bg-emeraldAccent-500 hover:bg-emeraldAccent-400 text-midnight-950 font-bold shrink-0 transition-colors">${item.price}</button>`
+            : `<span class="text-slate-500 font-semibold">Taken</span>`
+          }
+        </div>
+      `).join('');
+    }
+
+    function reserveDomain(domainName) {
+      showToast(`${domainName} added to your project enquiry!`, 'success');
+      const msgBox = document.getElementById('contact-message');
+      if (msgBox) {
+        msgBox.value = `Hello AK Domains team, I would like to register ${domainName} alongside managed DNS / hosting.`;
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 7. Interactive Scope & Cost Estimator Modal Logic
+    const estimatorState = {
+      track: 'cloud',
+      scale: 2
+    };
+
+    const estimatorPricing = {
+      cloud: {
+        1: { min: 1800, max: 3500, time: '1–2 Weeks', label: 'SME / Single-Site' },
+        2: { min: 4500, max: 8200, time: '3–5 Weeks', label: 'Growth / Multi-Site' },
+        3: { min: 11000, max: 22000, time: '6–10 Weeks', label: 'Enterprise Mission-Critical' }
+      },
+      software: {
+        1: { min: 3500, max: 6500, time: '3–4 Weeks', label: 'MVP / Internal Tool' },
+        2: { min: 8000, max: 16500, time: '6–9 Weeks', label: 'Full Web / Mobile Platform' },
+        3: { min: 20000, max: 45000, time: '10–16 Weeks', label: 'Enterprise SaaS Ecosystem' }
+      },
+      data: {
+        1: { min: 2200, max: 4200, time: '2–3 Weeks', label: 'BI Dashboard Suite' },
+        2: { min: 5500, max: 11000, time: '4–6 Weeks', label: 'Cloud ETL + Warehouse' },
+        3: { min: 14000, max: 28000, time: '8–12 Weeks', label: 'Enterprise Data Lakehouse' }
+      },
+      managed: {
+        1: { min: 450, max: 950, time: '48h Provisioning', label: 'Managed Cloud VPS Stack' },
+        2: { min: 1200, max: 2600, time: '3–5 Days', label: 'High-Availability Cluster' },
+        3: { min: 3200, max: 6800, time: '1–2 Weeks', label: 'Dedicated Multi-Site Hybrid' }
+      }
+    };
+
+    function openEstimatorModal() {
+      const modal = document.getElementById('estimator-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      calculateEstimate();
+    }
+
+    function closeEstimatorModal() {
+      const modal = document.getElementById('estimator-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateEstimator(key, val) {
+      estimatorState[key] = key === 'scale' ? parseInt(val, 10) : val;
+      if (key === 'track') {
+        document.querySelectorAll('.est-track-btn').forEach(btn => {
+          btn.classList.remove('border-electric-500', 'bg-electric-500/5');
+          btn.classList.add('border-slate-200');
+        });
+        const active = document.getElementById(`est-track-${val}`);
+        if (active) {
+          active.classList.remove('border-slate-200');
+          active.classList.add('border-electric-500', 'bg-electric-500/5');
+        }
+      }
+      calculateEstimate();
+    }
+
+    function calculateEstimate() {
+      const base = estimatorPricing[estimatorState.track][estimatorState.scale];
+      const hasSla = document.getElementById('est-addon-sla').checked;
+      const hasSec = document.getElementById('est-addon-sec').checked;
+
+      let min = base.min;
+      let max = base.max;
+      if (hasSla) { min += 450; max += 850; }
+      if (hasSec) { min += 950; max += 1800; }
+
+      const suffix = estimatorState.track === 'managed' ? ' / mo' : '';
+      document.getElementById('est-scale-label').textContent = base.label;
+      document.getElementById('est-price-output').textContent = `£${min.toLocaleString()} – £${max.toLocaleString()}${suffix}`;
+      document.getElementById('est-timeline-output').textContent = `Est. Delivery: ${base.time} • Dedicated UK Scrum Lead`;
+    }
+
+    function transferEstimateToContact() {
+      const range = document.getElementById('est-price-output').textContent;
+      const scaleText = document.getElementById('est-scale-label').textContent;
+      const msgBox = document.getElementById('contact-message');
+      if (msgBox) {
+        msgBox.value = `Hi AK Solutions, I generated an estimate for a ${estimatorState.track.toUpperCase()} project (${scaleText}) with an estimated range of ${range}. Let's schedule a scoping call.`;
+      }
+      closeEstimatorModal();
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      showToast('Project scope transferred to the consultation form!', 'success');
+    }
+
+    // 8. Contact Form Handler & Custom Toast Notification
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      showToast('Enquiry received! A UK Solutions Architect will respond within 2 hours.', 'success');
+      e.target.reset();
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const accent = type === 'success' ? 'border-emeraldAccent-500 text-emeraldAccent-400' : 'border-electric-500 text-electric-400';
+      toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-midnight-900 text-white border-l-4 ${accent} shadow-2xl text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <i data-lucide="${type === 'success' ? 'check-circle-2' : 'info'}" class="w-4 h-4 shrink-0"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+  </script>
+</body>
+</html>
